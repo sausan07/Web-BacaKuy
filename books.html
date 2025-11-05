@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rekomendasi Buku — Koleksi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">RB</div>
+        <div>
+          <div class="site-title">Rekomendasi Buku</div>
+          <div class="site-sub">Koleksi pilihan untuk pembaca Indonesia</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Beranda</a>
+        <a href="books.html" class="cta">Jelajahi Buku</a>
+      </nav>
+    </header>
+
+    <section class="hero-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <h2 style="margin-bottom:0.25rem">Koleksi Buku</h2>
+          <div style="color:var(--muted)">Temukan rekomendasi berdasarkan kategori dan pencarian</div>
+        </div>
+        <div class="controls">
+          <div class="input">
+            🔎 <input id="searchInput" placeholder="Cari judul, penulis, atau deskripsi..." />
+          </div>
+          <div id="categoryControls" class="filters"></div>
+        </div>
+      </div>
+
+      <div id="booksGrid" class="grid"></div>
+    </section>
+
+    <footer>
+      © <span id="yearBooks"></span> Rekomendasi Buku
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // books page logic
+    document.getElementById("yearBooks").textContent = new Date().getFullYear();
+    populateCategoryControls("#categoryControls");
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const presetSearch = urlParams.get("search");
+    if(presetSearch){
+      document.getElementById("searchInput").value = decodeURIComponent(presetSearch);
+    }
+
+    function updateGrid(){
+      const q = document.getElementById("searchInput").value || "";
+      const active = document.querySelector(".filter-btn.active");
+      const cat = active ? active.dataset.category : "All";
+      renderBooksGrid("#booksGrid",{ query: q, category: cat });
+    }
+
+    // initial render
+    updateGrid();
+    attachBooksActions("#booksGrid");
+
+    // events: search & category
+    document.getElementById("searchInput").addEventListener("input", updateGrid);
+
+    document.getElementById("categoryControls").addEventListener("click",(e)=>{
+      const btn = e.target.closest(".filter-btn");
+      if(!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      updateGrid();
+    })
+  </script>
+</body>
+</html>

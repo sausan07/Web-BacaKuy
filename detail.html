@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rekomendasi Buku — Detail</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">RB</div>
+        <div>
+          <div class="site-title">Rekomendasi Buku</div>
+          <div class="site-sub">Detail buku & sinopsis</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Beranda</a>
+        <a href="books.html" class="cta">Koleksi</a>
+      </nav>
+    </header>
+
+    <main id="detailRoot" class="detail">
+      <!-- populated by JS -->
+    </main>
+
+    <footer>
+      © <span id="yearDetail"></span> Rekomendasi Buku
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById("yearDetail").textContent = new Date().getFullYear();
+    renderDetailFromQuery();
+  </script>
+</body>
+</html>
+

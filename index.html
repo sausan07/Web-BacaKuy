@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rekomendasi Buku — Beranda</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">RB</div>
+        <div>
+          <div class="site-title">Rekomendasi Buku</div>
+          <div class="site-sub">Koleksi pilihan untuk pembaca Indonesia</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Beranda</a>
+        <a href="books.html" class="cta">Jelajahi Buku</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Temukan buku yang pas untukmu</h1>
+        <p>Rekomendasi pilihan — fiksi, non-fiksi, self-help — untuk menambah daftar bacaanmu.</p>
+
+        <div class="controls" style="margin-top:1rem">
+          <div class="input">
+            🔎 <input id="homeSearch" placeholder="Cari judul atau penulis..." />
+          </div>
+          <a class="btn" href="books.html">Telusuri koleksi</a>
+        </div>
+
+        <div style="margin-top:1rem;color:var(--muted)">Featured</div>
+        <div id="featuredList" class="featured-list"></div>
+      </div>
+
+      <!-- <aside>
+        <div class="hero-card" style="padding:1rem">
+          <h3>Kenapa pake rekomendasi?</h3>
+          <p style="color:var(--muted);margin-top:0.5rem">Rekomendasi membantu menemukan bacaan yang relevan berdasarkan genre dan suka baca.</p>
+          <div style="margin-top:1rem">
+            <a class="btn" href="books.html">Lihat Semua Buku</a>
+          </div>
+        </div>
+      </aside> -->
+    </section>
+
+    <footer>
+      © <span id="yearIdx"></span> Rekomendasi Buku — Buat list baca, simpan favoritmu
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // index-specific
+    document.getElementById("yearIdx").textContent = new Date().getFullYear();
+    renderFeaturedInto("#featuredList");
+
+    const homeSearch = document.getElementById("homeSearch");
+    homeSearch.addEventListener("keydown",(e)=>{
+      if(e.key === "Enter"){
+        const q = encodeURIComponent(homeSearch.value.trim());
+        window.location.href = `books.html?search=${q}`;
+      }
+    })
+  </script>
+</body>
+</html>
